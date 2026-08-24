@@ -1,5 +1,6 @@
 package net.enderman999517.endermansirisutils.command;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.enderman999517.endermansirisutils.EndermansIrisUtils;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
@@ -12,6 +13,7 @@ import java.util.concurrent.TimeoutException;
 public class ModCommands {
     public static void registerCommands() {
         EndermansIrisUtils.LOGGER.info("Registering commands for " + EndermansIrisUtils.MOD_ID);
+
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
                 dispatcher.register(ClientCommandManager.literal("dlshader")
                         .then(ClientCommandManager.argument("url", StringArgumentType.greedyString())
@@ -24,6 +26,16 @@ public class ModCommands {
                                             }
                                             return 0;
                                         }
+                                )
+                        )
+                )
+        );
+
+        ClientCommandRegistrationCallback.EVENT.register((commandDispatcher, commandRegistryAccess) ->
+                commandDispatcher.register(ClientCommandManager.literal("dlshadertimeout")
+                        .then(ClientCommandManager.argument("time (ms)", IntegerArgumentType.integer())
+                                .executes(context ->
+                                        DlShaderTimeoutCommand.execute(context.getSource(), IntegerArgumentType.getInteger(context, "time (ms)"))
                                 )
                         )
                 )

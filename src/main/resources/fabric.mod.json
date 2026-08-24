@@ -9,7 +9,7 @@
 	],
 	"contact": {
 		"homepage": "modrinth.com/mod/endermans-iris-utils",
-		"sources": ""
+		"sources": "https://github.com/Enderman999517/endermans-iris-utils"
 	},
 	"license": "MIT",
 	"icon": "assets/endermans-iris-utils/icon.png",

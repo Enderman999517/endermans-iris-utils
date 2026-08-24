@@ -1,6 +1,7 @@
 package net.enderman999517.endermansirisutils.command;
 
 import com.google.gson.JsonParser;
+import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.irisshaders.iris.Iris;
 import net.minecraft.text.Text;
@@ -20,8 +21,11 @@ import java.nio.file.Path;
 import java.util.concurrent.TimeoutException;
 
 public class DownloadShaderCommand {
-    private static final int TIMEOUT = 5000; //timeout in millis
-    public static final RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(TIMEOUT).setConnectionRequestTimeout(TIMEOUT).setSocketTimeout(TIMEOUT).build();
+    public static final RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(EndermansIrisUtilsClient.getTIMEOUT())
+            .setConnectionRequestTimeout(EndermansIrisUtilsClient.getTIMEOUT())
+            .setSocketTimeout(EndermansIrisUtilsClient.getTIMEOUT())
+            .build();
+
     private static final CloseableHttpClient client = HttpClientBuilder.create().setDefaultRequestConfig(requestConfig).build();
 
     public static int downloadShader(FabricClientCommandSource source, String url) throws IOException, InterruptedException, TimeoutException {
