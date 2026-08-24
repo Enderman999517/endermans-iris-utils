@@ -1,0 +1,32 @@
+package net.enderman999517.endermansirisutils.command;
+
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.enderman999517.endermansirisutils.EndermansIrisUtils;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.minecraft.text.Text;
+
+import java.io.IOException;
+import java.util.concurrent.TimeoutException;
+
+public class ModCommands {
+    public static void registerCommands() {
+        EndermansIrisUtils.LOGGER.info("Registering commands for " + EndermansIrisUtils.MOD_ID);
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
+                dispatcher.register(ClientCommandManager.literal("dlshader")
+                        .then(ClientCommandManager.argument("url", StringArgumentType.greedyString())
+                                .executes(context ->
+                                        {
+                                            try {
+                                                return DownloadShaderCommand.downloadShader(context.getSource(), StringArgumentType.getString(context, "url"));
+                                            } catch (IOException | InterruptedException | TimeoutException e) {
+                                                context.getSource().sendError(Text.translatable("commands.endermansirisutils.dlshader.error"));
+                                            }
+                                            return 0;
+                                        }
+                                )
+                        )
+                )
+        );
+    }
+}

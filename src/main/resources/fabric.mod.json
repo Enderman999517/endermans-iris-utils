@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "endermans-iris-utils",
+	"version": "${version}",
+	"name": "Enderman's iris utils",
+	"description": "This is a simple mod that adds the option to swap shaders with the up and down arrow keys and also allows the player to download a shader from modrinth with the /dlshader <url> command.",
+	"authors": [
+		"Enderman999517"
+	],
+	"contact": {
+		"homepage": "modrinth.com/mod/endermans-iris-utils",
+		"sources": ""
+	},
+	"license": "MIT",
+	"icon": "assets/endermans-iris-utils/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.enderman999517.endermansirisutils.EndermansIrisUtils"
+		],
+		"client": [
+			"net.enderman999517.endermansirisutils.EndermansIrisUtilsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
