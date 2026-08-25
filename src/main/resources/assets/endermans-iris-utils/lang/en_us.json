@@ -1,5 +1,5 @@
 {
-  "commands.endermansirisutils.dlshader.error" : "There was an error accessing Modrinth's api or downloading the shader. Check your internet connection and try again later. Alternatively, you can increase the timeout with '/dlshadertimeout'",
+  "commands.endermansirisutils.dlshader.error" : "There was an error accessing Modrinth's api or downloading the shader. Check your internet connection and try again later. Alternatively, you can change the timeout with '/dlshadertimeout'",
   "commands.endermansirisutils.dlshader.success" : "Shader downloaded successfully!",
   "commands.endermansirisutils.dlshader.not_uniqe" : "A shader with the name \"%s\" already exists, rename or delete the one in your shaderpacks folder",
   "commands.endermansirisutils.dlshadertimeout.set" : "Timeout set to %1$s ms (%2$s s)",

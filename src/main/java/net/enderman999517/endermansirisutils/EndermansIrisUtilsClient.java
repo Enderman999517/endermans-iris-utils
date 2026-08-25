@@ -18,8 +18,6 @@ import java.util.List;
 public class EndermansIrisUtilsClient implements ClientModInitializer {
     private static int TIMEOUT = 5000; //timeout in millis
 
-
-
     public static final KeyBinding NEXT_SHADER = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.endermansirisutils.next_shader",
             GLFW.GLFW_KEY_DOWN,

@@ -1,8 +1,10 @@
 package net.enderman999517.endermansirisutils.command;
 
 import com.google.gson.JsonParser;
+import net.enderman999517.endermansirisutils.EndermansIrisUtils;
 import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.irisshaders.iris.Iris;
 import net.minecraft.text.Text;
 import org.apache.commons.lang3.StringUtils;
@@ -21,14 +23,20 @@ import java.nio.file.Path;
 import java.util.concurrent.TimeoutException;
 
 public class DownloadShaderCommand {
-    public static final RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(EndermansIrisUtilsClient.getTIMEOUT())
-            .setConnectionRequestTimeout(EndermansIrisUtilsClient.getTIMEOUT())
-            .setSocketTimeout(EndermansIrisUtilsClient.getTIMEOUT())
+    private static int timeout;
+    public static final RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(timeout)
+            .setConnectionRequestTimeout(timeout)
+            .setSocketTimeout(timeout)
             .build();
 
     private static final CloseableHttpClient client = HttpClientBuilder.create().setDefaultRequestConfig(requestConfig).build();
 
     public static int downloadShader(FabricClientCommandSource source, String url) throws IOException, InterruptedException, TimeoutException {
+
+        ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
+            timeout = EndermansIrisUtilsClient.getTIMEOUT();
+        });
+        //timeout = EndermansIrisUtilsClient.getTIMEOUT();
         Path shaderpacksFolder = Iris.getShaderpacksDirectory();
 
         //cleans up url and gets info
@@ -50,6 +58,7 @@ public class DownloadShaderCommand {
         apiRequest.setConfig(requestConfig);
         HttpResponse apiResponse = client.execute(apiRequest);
         String apiResponseBody = new BasicResponseHandler().handleResponse(apiResponse);
+        EndermansIrisUtils.LOGGER.error("{}{}{}", requestConfig.getConnectionRequestTimeout(), requestConfig.getConnectTimeout(), requestConfig.getSocketTimeout());
         if (apiResponse.getStatusLine().getStatusCode() != 200 || apiRequest.isAborted()) {
             source.sendError(Text.translatable("commands.endermansirisutils.dlshader.error"));
             return 0;

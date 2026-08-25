@@ -33,6 +33,7 @@ public class ModCommands {
 
         ClientCommandRegistrationCallback.EVENT.register((commandDispatcher, commandRegistryAccess) ->
                 commandDispatcher.register(ClientCommandManager.literal("dlshadertimeout")
+                                .executes(context -> DlShaderTimeoutCommand.queryTimeout(context.getSource()))
                         .then(ClientCommandManager.argument("time (ms)", IntegerArgumentType.integer())
                                 .executes(context ->
                                         DlShaderTimeoutCommand.execute(context.getSource(), IntegerArgumentType.getInteger(context, "time (ms)"))
