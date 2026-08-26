@@ -3,12 +3,12 @@
 	"id": "endermans-iris-utils",
 	"version": "${version}",
 	"name": "Enderman's iris utils",
-	"description": "This is a simple mod that adds the option to swap shaders with the up and down arrow keys and also allows the player to download a shader from modrinth with the /dlshader <url> command.",
+	"description": "This is a simple mod that adds the option to swap shaders with the up and down arrow keys and allows the player to download a shader from modrinth with the /dlshader <url> command.",
 	"authors": [
 		"Enderman999517"
 	],
 	"contact": {
-		"homepage": "modrinth.com/mod/endermans-iris-utils",
+		"homepage": "https://modrinth.com/mod/endermans-iris-utils",
 		"sources": "https://github.com/Enderman999517/endermans-iris-utils"
 	},
 	"license": "MIT",
