@@ -7,8 +7,8 @@ import net.minecraft.text.Text;
 
 public class DlShaderTimeoutCommand {
     public static int execute(FabricClientCommandSource source, int time) {
-        EndermansIrisUtilsClient.setTIMEOUT(time);
-        source.sendFeedback(Text.translatable("commands.endermansirisutils.dlshadertimeout.set", EndermansIrisUtilsClient.getTIMEOUT(), (((float) EndermansIrisUtilsClient.getTIMEOUT()) / 1000)));
+        EndermansIrisUtilsClient.TIMEOUT = time;
+        source.sendFeedback(Text.translatable("commands.endermansirisutils.dlshadertimeout.set", EndermansIrisUtilsClient.TIMEOUT, (((float) EndermansIrisUtilsClient.getTIMEOUT()) / 1000)));
         return 0;
     }
 

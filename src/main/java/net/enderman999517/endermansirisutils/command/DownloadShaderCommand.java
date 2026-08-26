@@ -23,19 +23,21 @@ import java.nio.file.Path;
 import java.util.concurrent.TimeoutException;
 
 public class DownloadShaderCommand {
-    private static int timeout;
-    public static final RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(timeout)
+    private static int timeout = EndermansIrisUtilsClient.TIMEOUT;
+    public static RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(timeout)
             .setConnectionRequestTimeout(timeout)
             .setSocketTimeout(timeout)
             .build();
 
-    private static final CloseableHttpClient client = HttpClientBuilder.create().setDefaultRequestConfig(requestConfig).build();
+    private static CloseableHttpClient client = HttpClientBuilder.create().setDefaultRequestConfig(requestConfig).build();
 
     public static int downloadShader(FabricClientCommandSource source, String url) throws IOException, InterruptedException, TimeoutException {
+        EndermansIrisUtils.LOGGER.error("AAAAAAAAAAA {}, {}, {}", requestConfig.getConnectionRequestTimeout(), requestConfig.getConnectTimeout(), requestConfig.getSocketTimeout());
 
-        ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
-            timeout = EndermansIrisUtilsClient.getTIMEOUT();
-        });
+
+        //ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
+        //    timeout = EndermansIrisUtilsClient.getTIMEOUT();
+        //});
         //timeout = EndermansIrisUtilsClient.getTIMEOUT();
         Path shaderpacksFolder = Iris.getShaderpacksDirectory();
 
@@ -58,7 +60,6 @@ public class DownloadShaderCommand {
         apiRequest.setConfig(requestConfig);
         HttpResponse apiResponse = client.execute(apiRequest);
         String apiResponseBody = new BasicResponseHandler().handleResponse(apiResponse);
-        EndermansIrisUtils.LOGGER.error("{}{}{}", requestConfig.getConnectionRequestTimeout(), requestConfig.getConnectTimeout(), requestConfig.getSocketTimeout());
         if (apiResponse.getStatusLine().getStatusCode() != 200 || apiRequest.isAborted()) {
             source.sendError(Text.translatable("commands.endermansirisutils.dlshader.error"));
             return 0;
