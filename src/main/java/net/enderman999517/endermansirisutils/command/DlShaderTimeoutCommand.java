@@ -2,7 +2,6 @@ package net.enderman999517.endermansirisutils.command;
 
 import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.text.Text;
 
 public class DlShaderTimeoutCommand {

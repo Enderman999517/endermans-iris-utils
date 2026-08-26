@@ -1,10 +1,8 @@
 package net.enderman999517.endermansirisutils.command;
 
 import com.google.gson.JsonParser;
-import net.enderman999517.endermansirisutils.EndermansIrisUtils;
 import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.irisshaders.iris.Iris;
 import net.minecraft.text.Text;
 import org.apache.commons.lang3.StringUtils;
@@ -23,22 +21,15 @@ import java.nio.file.Path;
 import java.util.concurrent.TimeoutException;
 
 public class DownloadShaderCommand {
-    private static int timeout = EndermansIrisUtilsClient.TIMEOUT;
-    public static RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(timeout)
-            .setConnectionRequestTimeout(timeout)
-            .setSocketTimeout(timeout)
-            .build();
-
-    private static CloseableHttpClient client = HttpClientBuilder.create().setDefaultRequestConfig(requestConfig).build();
 
     public static int downloadShader(FabricClientCommandSource source, String url) throws IOException, InterruptedException, TimeoutException {
-        EndermansIrisUtils.LOGGER.error("AAAAAAAAAAA {}, {}, {}", requestConfig.getConnectionRequestTimeout(), requestConfig.getConnectTimeout(), requestConfig.getSocketTimeout());
 
+        RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(EndermansIrisUtilsClient.TIMEOUT)
+                .setConnectionRequestTimeout(EndermansIrisUtilsClient.TIMEOUT)
+                .setSocketTimeout(EndermansIrisUtilsClient.TIMEOUT)
+                .build();
 
-        //ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
-        //    timeout = EndermansIrisUtilsClient.getTIMEOUT();
-        //});
-        //timeout = EndermansIrisUtilsClient.getTIMEOUT();
+        CloseableHttpClient client = HttpClientBuilder.create().setDefaultRequestConfig(requestConfig).build();
         Path shaderpacksFolder = Iris.getShaderpacksDirectory();
 
         //cleans up url and gets info
