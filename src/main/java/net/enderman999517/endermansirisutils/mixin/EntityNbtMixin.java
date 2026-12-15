@@ -1,7 +1,6 @@
 package net.enderman999517.endermansirisutils.mixin;
 
 import net.enderman999517.endermansirisutils.EndermansIrisUtils;
-import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.enderman999517.endermansirisutils.IrisUtilsEntityData;
 import net.enderman999517.endermansirisutils.networking.IrisUtilsSync;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -25,6 +24,8 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
     private String currentAppliedShader = EndermansIrisUtils.fallbackShader;
     @Unique
     private String previousShader = EndermansIrisUtils.fallbackShader;
+    @Unique
+    private boolean shouldUpdateShader = false;
 
     @Inject(method = "writeNbt(Lnet/minecraft/nbt/NbtCompound;)Lnet/minecraft/nbt/NbtCompound;", at = @At("RETURN"))
     private void writeModData(NbtCompound nbt, CallbackInfoReturnable<CallbackInfo> cir) {
@@ -35,6 +36,7 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
             if (previousShader != null) {
                 nbt.putString("previousShader", previousShader);
             }
+            nbt.putBoolean("shouldUpdateShader", shouldUpdateShader);
         }
     }
 
@@ -45,6 +47,9 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
         }
         if (nbt.contains("previousShader")) {
             previousShader = nbt.getString("previousShader");
+        }
+        if (nbt.contains("shouldUpdateShader")) {
+            shouldUpdateShader = nbt.getBoolean("shouldUpdateShader");
         }
     }
 
@@ -80,6 +85,24 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
                 IrisUtilsSync.S2CSyncPreviousShaderFlag(entity, previousShader, false);
             } else {
                 IrisUtilsSync.C2SSyncPreviousShaderFlag(entity, ((ClientPlayerEntity) entity), previousShader);
+            }
+        }
+    }
+
+    @Override
+    public boolean getShouldUpdateShader() {
+        return shouldUpdateShader;
+    }
+
+    @Override
+    public void setShouldUpdateShader(boolean shouldUpdateShader) {
+        if (!Objects.equals(this.shouldUpdateShader, shouldUpdateShader)) {
+            this.shouldUpdateShader = shouldUpdateShader;
+
+            if (!entity.getWorld().isClient) {
+                IrisUtilsSync.S2CSyncShouldUpdateShaderFlag(entity, shouldUpdateShader);
+            } else {
+                IrisUtilsSync.C2SSyncShouldUpdateShaderFlag(entity, shouldUpdateShader);
             }
         }
     }

@@ -5,4 +5,6 @@ public interface IrisUtilsEntityData {
     void setCurrentAppliedShader(String previousShader);
     String getPreviousShader();
     void setPreviousShader(String previousShader);
+    boolean getShouldUpdateShader();
+    void setShouldUpdateShader(boolean shouldUpdateShader);
 }

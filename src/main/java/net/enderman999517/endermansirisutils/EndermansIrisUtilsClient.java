@@ -3,8 +3,6 @@ package net.enderman999517.endermansirisutils;
 import net.enderman999517.endermansirisutils.command.ModClientCommands;
 import net.enderman999517.endermansirisutils.networking.ModNetworking;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.irisshaders.iris.Iris;
@@ -66,7 +64,7 @@ public class EndermansIrisUtilsClient implements ClientModInitializer {
     }
     @Override
     public void onInitializeClient() {
-        ModNetworking.register();
+        ModNetworking.registerClient();
         ModClientCommands.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
