@@ -1,0 +1,72 @@
+package net.enderman999517.endermansirisutils.mixin;
+
+import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
+import net.enderman999517.endermansirisutils.IrisUtilsEntityData;
+import net.enderman999517.endermansirisutils.networking.ModSync;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.nbt.NbtCompound;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.Objects;
+
+@Mixin(Entity.class)
+public abstract class EntityNbtMixin implements IrisUtilsEntityData {
+    Entity entity = (Entity)(Object)this;
+
+    @Unique
+    private String currentAppliedShader = EndermansIrisUtilsClient.fallbackShader;
+    @Unique
+    private String previousShader = EndermansIrisUtilsClient.fallbackShader;
+
+    @Inject(method = "writeNbt(Lnet/minecraft/nbt/NbtCompound;)Lnet/minecraft/nbt/NbtCompound;", at = @At("RETURN"))
+    private void writeModData(NbtCompound nbt, CallbackInfoReturnable<CallbackInfo> cir) {
+        if (currentAppliedShader != null) {
+            nbt.putString("currentAppliedShader", currentAppliedShader);
+        }
+        if (previousShader != null) {
+            nbt.putString("previousShader", previousShader);
+        }
+    }
+
+    @Override
+    public String getCurrentAppliedShader() {
+        return currentAppliedShader;
+    }
+
+    @Override
+    public void setCurrentAppliedShader(String currentAppliedShader) {
+        if (!Objects.equals(this.currentAppliedShader, currentAppliedShader)) {
+            this.currentAppliedShader = currentAppliedShader;
+
+            if (!entity.getWorld().isClient) {
+                ModSync.S2CSyncCurrentAppliedShaderFlag(entity, currentAppliedShader, false);
+            } else {
+                ModSync.C2SSyncCurrentAppliedShaderFlag(entity, ((ClientPlayerEntity) entity), currentAppliedShader);
+            }
+        }
+    }
+
+    @Override
+    public String getPreviousShader() {
+        return previousShader;
+    }
+
+    @Override
+    public void setPreviousShader(String previousShader) {
+        if (!Objects.equals(this.previousShader, previousShader)) {
+            this.previousShader = previousShader;
+
+            if (!entity.getWorld().isClient) {
+                ModSync.S2CSyncPreviousShaderFlag(entity, previousShader, false);
+            } else {
+                ModSync.C2SSyncPreviousShaderFlag(entity, ((ClientPlayerEntity) entity), previousShader);
+            }
+        }
+    }
+}

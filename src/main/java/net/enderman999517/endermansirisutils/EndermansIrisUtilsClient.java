@@ -1,5 +1,6 @@
 package net.enderman999517.endermansirisutils;
 
+import net.enderman999517.endermansirisutils.networking.ModNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -17,6 +18,7 @@ import java.util.List;
 
 public class EndermansIrisUtilsClient implements ClientModInitializer {
     public static int TIMEOUT = 5000; //timeout in millis
+    public static String fallbackShader = "If this renders, something has gone wrong"; //default shader for shader operations
 
     public static final KeyBinding NEXT_SHADER = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.endermansirisutils.next_shader",
@@ -61,6 +63,7 @@ public class EndermansIrisUtilsClient implements ClientModInitializer {
     }
     @Override
     public void onInitializeClient() {
+        ModNetworking.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (NEXT_SHADER.wasPressed()) {

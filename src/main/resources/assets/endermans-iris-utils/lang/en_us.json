@@ -3,6 +3,8 @@
   "commands.endermansirisutils.dlshader.success" : "Shader downloaded successfully!",
   "commands.endermansirisutils.dlshader.not_uniqe" : "A shader with the name \"%s\" already exists, rename or delete the one in your shaderpacks folder",
   "commands.endermansirisutils.dlshadertimeout.set" : "Timeout set to %1$s ms (%2$s s)",
+  "commands.endermansirisutils.setshader.success.single": "Set shader to \"%s\" for %s",
+  "commands.endermansirisutils.setshader.success.multiple": "Set shader to %s for %s targets",
 
   "messages.endermansirisutils.shader_change_1" : "Current shader: ",
   "messages.endermansirisutils.shader_change_2" : ", index ",
