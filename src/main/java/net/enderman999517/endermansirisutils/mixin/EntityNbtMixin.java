@@ -1,5 +1,6 @@
 package net.enderman999517.endermansirisutils.mixin;
 
+import net.enderman999517.endermansirisutils.EndermansIrisUtils;
 import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.enderman999517.endermansirisutils.IrisUtilsEntityData;
 import net.enderman999517.endermansirisutils.networking.IrisUtilsSync;
@@ -21,9 +22,9 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
     Entity entity = (Entity)(Object)this;
 
     @Unique
-    private String currentAppliedShader = EndermansIrisUtilsClient.fallbackShader;
+    private String currentAppliedShader = EndermansIrisUtils.fallbackShader;
     @Unique
-    private String previousShader = EndermansIrisUtilsClient.fallbackShader;
+    private String previousShader = EndermansIrisUtils.fallbackShader;
 
     @Inject(method = "writeNbt(Lnet/minecraft/nbt/NbtCompound;)Lnet/minecraft/nbt/NbtCompound;", at = @At("RETURN"))
     private void writeModData(NbtCompound nbt, CallbackInfoReturnable<CallbackInfo> cir) {
