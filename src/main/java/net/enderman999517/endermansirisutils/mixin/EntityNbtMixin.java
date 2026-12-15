@@ -2,9 +2,10 @@ package net.enderman999517.endermansirisutils.mixin;
 
 import net.enderman999517.endermansirisutils.EndermansIrisUtilsClient;
 import net.enderman999517.endermansirisutils.IrisUtilsEntityData;
-import net.enderman999517.endermansirisutils.networking.ModSync;
+import net.enderman999517.endermansirisutils.networking.IrisUtilsSync;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,11 +27,23 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
 
     @Inject(method = "writeNbt(Lnet/minecraft/nbt/NbtCompound;)Lnet/minecraft/nbt/NbtCompound;", at = @At("RETURN"))
     private void writeModData(NbtCompound nbt, CallbackInfoReturnable<CallbackInfo> cir) {
-        if (currentAppliedShader != null) {
-            nbt.putString("currentAppliedShader", currentAppliedShader);
+        if (entity instanceof PlayerEntity) {
+            if (currentAppliedShader != null) {
+                nbt.putString("currentAppliedShader", currentAppliedShader);
+            }
+            if (previousShader != null) {
+                nbt.putString("previousShader", previousShader);
+            }
         }
-        if (previousShader != null) {
-            nbt.putString("previousShader", previousShader);
+    }
+
+    @Inject(method = "readNbt(Lnet/minecraft/nbt/NbtCompound;)V", at = @At("RETURN"))
+    private void readModData(NbtCompound nbt, CallbackInfo ci) {
+        if (nbt.contains("currentAppliedShader")) {
+            currentAppliedShader = nbt.getString("currentAppliedShader");
+        }
+        if (nbt.contains("previousShader")) {
+            previousShader = nbt.getString("previousShader");
         }
     }
 
@@ -45,9 +58,9 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
             this.currentAppliedShader = currentAppliedShader;
 
             if (!entity.getWorld().isClient) {
-                ModSync.S2CSyncCurrentAppliedShaderFlag(entity, currentAppliedShader, false);
+                IrisUtilsSync.S2CSyncCurrentAppliedShaderFlag(entity, currentAppliedShader, false);
             } else {
-                ModSync.C2SSyncCurrentAppliedShaderFlag(entity, ((ClientPlayerEntity) entity), currentAppliedShader);
+                IrisUtilsSync.C2SSyncCurrentAppliedShaderFlag(entity, ((ClientPlayerEntity) entity), currentAppliedShader);
             }
         }
     }
@@ -63,9 +76,9 @@ public abstract class EntityNbtMixin implements IrisUtilsEntityData {
             this.previousShader = previousShader;
 
             if (!entity.getWorld().isClient) {
-                ModSync.S2CSyncPreviousShaderFlag(entity, previousShader, false);
+                IrisUtilsSync.S2CSyncPreviousShaderFlag(entity, previousShader, false);
             } else {
-                ModSync.C2SSyncPreviousShaderFlag(entity, ((ClientPlayerEntity) entity), previousShader);
+                IrisUtilsSync.C2SSyncPreviousShaderFlag(entity, ((ClientPlayerEntity) entity), previousShader);
             }
         }
     }

@@ -2,7 +2,7 @@ package net.enderman999517.endermansirisutils.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import net.enderman999517.endermansirisutils.networking.ModSync;
+import net.enderman999517.endermansirisutils.networking.IrisUtilsSync;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.entity.Entity;
@@ -41,7 +41,7 @@ public class SetShaderCommand {
         int validTargets = 0;
         for (Entity entity : targets) {
             if (entity instanceof PlayerEntity) {
-                ModSync.S2CSyncCurrentAppliedShaderFlag(entity, shader, false);
+                IrisUtilsSync.S2CSyncCurrentAppliedShaderFlag(entity, shader, false);
                 validTargets++;
             }
         }
